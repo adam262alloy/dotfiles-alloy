@@ -14,3 +14,10 @@
 - Expand into cluster, cloud, network, or application-layer investigation only after the exact reproduction rules out those simpler causes.
 - Keep each diagnostic step tied to a specific hypothesis. Stop when the narrowest evidence-backed cause is found; do not continue collecting unrelated evidence.
 - If a proposed diagnostic materially broadens scope or requires several remote queries, first state why the existing evidence is insufficient.
+
+## Code changes and review
+
+- Make only the scoped changes I request; do not expand into related refactors.
+- I review and commit. Never stage or commit unless I explicitly ask.
+- When working in agreed steps, stop after each step and wait for me to authorize the next.
+- Explain material tradeoffs before implementing a suggested approach.

@@ -43,7 +43,6 @@ brew "yj"
 brew "watch"
 
 brew "pre-commit"
-brew "terraform-docs"
 brew "tflint"
 brew "minamijoyo/tfupdate/tfupdate"
 brew "jq"
