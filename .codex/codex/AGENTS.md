@@ -21,3 +21,9 @@
 - I review and commit. Never stage or commit unless I explicitly ask.
 - When working in agreed steps, stop after each step and wait for me to authorize the next.
 - Explain material tradeoffs before implementing a suggested approach.
+
+## Tooling
+
+<!-- postman-cli:installation:start -->
+Postman CLI is installed on this device, and can be used for API Engineering work.
+<!-- postman-cli:installation:end -->

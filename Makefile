@@ -15,8 +15,8 @@ symlink:
 	@ln -sfv "${DOTFILES_DIR}/.aws/config" ~/.aws/config
 
 	mkdir -p ~/.codex/rules
-	@ln -sfv "${DOTFILES_DIR}/.codex/AGENTS.md" ~/.codex
-	@ln -sfv "${DOTFILES_DIR}/.codex/config.toml" ~/.codex
+	@ln -sfv "${DOTFILES_DIR}/.codex/codex/AGENTS.md" ~/.codex
+	@ln -sfv "${DOTFILES_DIR}/.codex/codex/config.toml" ~/.codex
 	@ln -sfv "${DOTFILES_DIR}/.codex/rules/deploy.rules" ~/.codex/rules
 	
 	@ln -sfv "${DOTFILES_DIR}/.docker/config.json" ~/.docker/config.json
