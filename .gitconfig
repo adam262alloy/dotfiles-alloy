@@ -36,6 +36,8 @@
 [rebase]
 	autosquash = true
 	autostash = true
+[remote "origin"]
+	fetch = +refs/pull/*/head:refs/remotes/origin/pr/*
 [rerere]
 	enabled = true
 [url "git@github.com:"]
