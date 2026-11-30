@@ -7,6 +7,23 @@ export GOOS=darwin
 export GOARCH=arm64
 setopt NO_ERREXIT
 
+export PATH="$PATH:$HOME/bin"
+export PATH="$PATH:$HOME/.dotfiles/bin"
+export PATH="$HOME/.yarn/bin:$PATH"
+export PATH="$PATH:$HOME/.local/bin"
+export PATH="/usr/local/opt/openssl/bin:$PATH"
+export PATH="/usr/local/opt/coreutils/libexec/gnubin:$PATH"
+export PATH="/usr/local/opt/libpq/bin:$PATH"
+export PATH="$PATH:/Applications/Visual Studio Code.app/Contents/Resources/app/bin"
+export PATH="${KREW_ROOT:-$HOME/.krew}/bin:$PATH"
+export PATH=/usr/local/bin:$PATH
+export PATH="$PATH:/Applications/Docker.app/Contents/Resources/bin/"
+export PATH=$HOME/.istioctl/bin:$PATH
+
+# Mise: https://mise.jdx.dev/
+eval "$(~/.local/bin/mise activate zsh)"
+export PATH="$PATH:$(go env GOPATH)/bin"
+
 test -e "$HOME/.autojump/etc/profile.d/autojump.sh"  && source "$HOME/.autojump/etc/profile.d/autojump.sh"
 
 autoload -U add-zsh-hook
@@ -59,20 +76,6 @@ antidote bundle <<EOBUNDLES
   ohmyzsh/ohmyzsh path:plugins/kubectl
 EOBUNDLES
 
-export PATH="$PATH:$HOME/bin"
-export PATH="$PATH:$HOME/.dotfiles/bin"
-export PATH="$HOME/.yarn/bin:$PATH"
-export PATH="$PATH:$HOME/.local/bin"
-export PATH="/usr/local/opt/openssl/bin:$PATH"
-export PATH="/usr/local/opt/coreutils/libexec/gnubin:$PATH"
-export PATH="/usr/local/opt/libpq/bin:$PATH"
-export PATH="$PATH:/Applications/Visual Studio Code.app/Contents/Resources/app/bin"
-export PATH="$PATH:$(go env GOPATH)/bin"
-export PATH="${KREW_ROOT:-$HOME/.krew}/bin:$PATH"
-export PATH=/usr/local/bin:$PATH
-export PATH="$PATH:/Applications/Docker.app/Contents/Resources/bin/"
-export PATH=$HOME/.istioctl/bin:$PATH
-
 export EDITOR='code -w'
 export KUBE_EDITOR='code -w'
 
@@ -114,14 +117,6 @@ _zsh_autosuggest_highlight_apply() {
   # No-op: Do nothing
 }
 setopt NO_ERREXIT
-
-
-# Mise: https://mise.en.dev/
-eval "$(~/.local/bin/mise activate zsh)"
-
-# Mise shims take precedence over any Node.js that NVM puts on PATH
-export PATH="$HOME/.local/share/mise/shims:$PATH"
-
 # Add mise completions to the fpath dynamically if mise is installed
 if command -v mise &> /dev/null; then
   eval "$(mise completion zsh)"
