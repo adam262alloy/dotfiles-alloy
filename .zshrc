@@ -1,3 +1,4 @@
+# Environment and PATH
 export DOTFILES_DIR="$HOME/.dotfiles"
 export TERRAFORM_DIR="$HOME/Code/terraform"
 export TFENV_ARCH=amd64
@@ -5,6 +6,12 @@ export GODEBUG=asyncpreemptoff=1
 export ENABLE_LOCAL_TF_DOCS=1
 export GOOS=darwin
 export GOARCH=arm64
+export EDITOR='code -w'
+export KUBE_EDITOR='code -w'
+export RACK_TIMEOUT=120
+export TERM=xterm-256color
+export UNICORN_TIMEOUT=1000
+export GPG_TTY=$(tty)
 setopt NO_ERREXIT
 
 export PATH="$PATH:$HOME/bin"
@@ -24,13 +31,7 @@ export PATH=$HOME/.istioctl/bin:$PATH
 eval "$(~/.local/bin/mise activate zsh)"
 export PATH="$PATH:$(go env GOPATH)/bin"
 
-test -e "$HOME/.autojump/etc/profile.d/autojump.sh"  && source "$HOME/.autojump/etc/profile.d/autojump.sh"
-
-autoload -U add-zsh-hook
-for util in $(ls -a "$DOTFILES_DIR/utils"); do
-  source "$DOTFILES_DIR/utils/$util"
-done
-
+# Shell behavior
 ulimit -n 10240
 
 DISABLE_UNTRACKED_FILES_DIRTY="true"
@@ -47,17 +48,23 @@ unsetopt share_history
 unsetopt INC_APPEND_HISTORY
 setopt EXTENDED_HISTORY
 
+# Plugins and completions
 export ZSH_CACHE_DIR=$HOME/.oh-my-zsh/cache
 mkdir -p $ZSH_CACHE_DIR/completions
 
 source /opt/homebrew/opt/antidote/share/antidote/antidote.zsh
 source <(antidote init)
-source <(istioctl completion zsh)
 
 fpath+=~/.zfunc
 fpath=(~/.zsh/completion $fpath)
 autoload -U +X bashcompinit && bashcompinit
 autoload -Uz +X compinit && compinit
+
+# Utilities include completion definitions; load them after compinit.
+autoload -U add-zsh-hook
+for util in "$DOTFILES_DIR"/utils/*(ND.); do
+  source "$util"
+done
 
 antidote bundle <<EOBUNDLES
   zsh-users/zsh-syntax-highlighting
@@ -76,15 +83,25 @@ antidote bundle <<EOBUNDLES
   ohmyzsh/ohmyzsh path:plugins/kubectl
 EOBUNDLES
 
-export EDITOR='code -w'
-export KUBE_EDITOR='code -w'
+export ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE=''
+_zsh_autosuggest_highlight_apply() {
+  # No-op: Do nothing
+}
 
-export RACK_TIMEOUT=120
-export TERM=xterm-256color
-export UNICORN_TIMEOUT=1000
+source <(istioctl completion zsh)
+source <(kubectl completion zsh)
+source <(stern --completion=zsh)
+source "$DOTFILES_DIR/argo-completion.sh"
+test -e "./kind-completion.zsh" && source "./kind-completion.zsh"
 
-alias source_zsh='source ~/.zshrc'
+# Load mise completions.
+if command -v mise &> /dev/null; then
+  source <(mise completion zsh)
+fi
 
+# Aliases and functions
+
+alias source_zsh='source-zsh'
 alias la='ls -a'
 alias a=argo
 alias pboard_reset="ps aux | grep pboard | grep -v grep | awk '{ print $2 }' | xargs kill"
@@ -93,31 +110,16 @@ function ngrok-localhost {
   cd && ngrok http "http://localhost:$1" -subdomain=wuta
 }
 
-eval "$(jump shell)"
-eval "$(kubectl completion zsh)"
-eval "$(starship init zsh)"
-eval "$(direnv hook zsh)"
-. <(stern --completion=zsh)
-. "$HOME/.config/op/plugins.sh"
-. $DOTFILES_DIR/argo-completion.sh
-
 function source-zsh {
-  local source_gh
-  source_gh="$1"
-
   echo "sourcing ~/.zshrc"
   source "$HOME/.zshrc"
 }
 
+# Integrations
+
+test -e "$HOME/.autojump/etc/profile.d/autojump.sh" && source "$HOME/.autojump/etc/profile.d/autojump.sh"
+eval "$(jump shell)"
+eval "$(direnv hook zsh)"
+. "$HOME/.config/op/plugins.sh"
 test -e "${HOME}/.iterm2_shell_integration.zsh" && source "${HOME}/.iterm2_shell_integration.zsh"
-test -e "./kind-completion.zsh" && source "./kind-completion.zsh"
-export GPG_TTY=$(tty)
-export ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE=''
-_zsh_autosuggest_highlight_apply() {
-  # No-op: Do nothing
-}
-setopt NO_ERREXIT
-# Add mise completions to the fpath dynamically if mise is installed
-if command -v mise &> /dev/null; then
-  eval "$(mise completion zsh)"
-fi
+eval "$(starship init zsh)"
