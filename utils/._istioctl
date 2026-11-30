@@ -2,7 +2,6 @@
 compdef _istioctl istioctl
 
 # zsh completion for istioctl                             -*- shell-script -*-
-
 __istioctl_debug()
 {
     local file="$BASH_COMP_DEBUG_FILE"
