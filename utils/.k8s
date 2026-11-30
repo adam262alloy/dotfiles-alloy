@@ -3,6 +3,7 @@
 alias k='kubectl'
 alias kc='kubectl config'
 alias ka='kubectl -n argo'
+alias kustomize='kubectl kustomize'
 
 function k8s-debug () {
   local ns
