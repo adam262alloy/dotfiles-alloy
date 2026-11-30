@@ -22,6 +22,7 @@ symlink:
 	@ln -sfv "${DOTFILES_DIR}/.editorconfig" ~
 	@ln -sfv "${DOTFILES_DIR}/.gitconfig" ~
 	@ln -sfv "${DOTFILES_DIR}/.gitignore" ~
+	@ln -sfv "${DOTFILES_DIR}/mise.toml" ~
 	@ln -sfv "${DOTFILES_DIR}/.terraformrc" ~
 	@ln -sfv "${DOTFILES_DIR}/.zprofile" ~
 	@ln -sfv "${DOTFILES_DIR}/.zshrc" ~

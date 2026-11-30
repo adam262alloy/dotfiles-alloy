@@ -22,7 +22,13 @@ This target will install:
 
 #### make mise_install
 
-With mise already installed, this target installs the tools listed in `mise.toml`.
+With mise already installed, this target links `mise.toml` to `~/mise.toml` and
+installs the configured tools. The link is also created by `make symlink`, making
+these tool defaults available throughout your home directory. Project configs
+can override them.
+
+The existing `~/.config/mise/config.toml` and its IT-managed hooks are preserved.
+`~/mise.toml` takes precedence over tool defaults in that global config.
 
 #### make krew_install
 
