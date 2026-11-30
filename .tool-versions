@@ -3,14 +3,12 @@ argocd 2.5.10
 awscli 2.36.4
 eksctl latest
 golang 1.26.0
-gcloud 542.0.0
 helm 3.17.0
-istioctl 1.30.3
+istioctl 1.30.2
 kind 0.17.0
 krew 0.5.0
-kubectl 1.29.0
+kubectl 1.31.0
 kubebuilder 3.9.0
-kustomize 5.0.0
 lua 5.1
 jq 1.6
 nodejs 20.15.0

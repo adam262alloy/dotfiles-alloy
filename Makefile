@@ -1,9 +1,9 @@
 DOTFILES_DIR = "${HOME}/.dotfiles"
 DEBUG ?=  false
 
-.PHONY: hello symlink brew_install asdf_install krew_install
+.PHONY: hello symlink brew_install mise_install krew_install
 
-all: symlink brew_install asdf_install krew_install
+all: symlink brew_install mise_install krew_install
 
 hello:
 	@echo "Hello World"
@@ -37,9 +37,9 @@ brew_install:
 	@echo "Installing brew packages"
 	DEBUG=${DEBUG} "${DOTFILES_DIR}/scripts/brew_install"
 
-asdf_install:
-	@echo "Installing asdf plugins and packages"
-	DEBUG=${DEBUG} "${DOTFILES_DIR}/scripts/asdf_install"
+mise_install:
+	@echo "Installing mise plugins and packages"
+	DEBUG=${DEBUG} mise install
 
 krew_install:
 	@echo "Installing krew plugins"

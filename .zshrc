@@ -1,7 +1,5 @@
 export DOTFILES_DIR="$HOME/.dotfiles"
 export TERRAFORM_DIR="$HOME/Code/terraform"
-export ASDF_DIR="$HOME/.asdf"
-
 export TFENV_ARCH=amd64
 export GODEBUG=asyncpreemptoff=1
 export ENABLE_LOCAL_TF_DOCS=1
@@ -37,10 +35,12 @@ mkdir -p $ZSH_CACHE_DIR/completions
 
 source /opt/homebrew/opt/antidote/share/antidote/antidote.zsh
 source <(antidote init)
+source <(istioctl completion zsh)
 
 fpath+=~/.zfunc
+fpath=(~/.zsh/completion $fpath)
 autoload -U +X bashcompinit && bashcompinit
-autoload -U +X compinit && compinit
+autoload -Uz +X compinit && compinit
 
 antidote bundle <<EOBUNDLES
   zsh-users/zsh-syntax-highlighting
@@ -59,7 +59,6 @@ antidote bundle <<EOBUNDLES
   ohmyzsh/ohmyzsh path:plugins/kubectl
 EOBUNDLES
 
-export ASDF_GOLANG_MOD_VERSION_ENABLED=true
 export PATH="$PATH:$HOME/bin"
 export PATH="$PATH:$HOME/.dotfiles/bin"
 export PATH="$HOME/.yarn/bin:$PATH"
@@ -73,16 +72,6 @@ export PATH="${KREW_ROOT:-$HOME/.krew}/bin:$PATH"
 export PATH=/usr/local/bin:$PATH
 export PATH="$PATH:/Applications/Docker.app/Contents/Resources/bin/"
 export PATH=$HOME/.istioctl/bin:$PATH
-
-export PATH="${ASDF_DATA_DIR:-$HOME/.asdf}/shims:$PATH"
-export ASDF_HASHICORP_OVERWRITE_ARCH=amd64
-export ASDF_KUBECTL_OVERWRITE_ARCH=amd64
-export ASDF_DATA_DIR="$HOME/.asdf"
-mkdir -p "$ASDF_DATA_DIR/completions"
-asdf completion zsh > "$ASDF_DATA_DIR/completions/_asdf"
-
-# append completions to fpath
-fpath=(${ASDF_DATA_DIR:-$HOME/.asdf}/completions $fpath)
 
 export EDITOR='code -w'
 export KUBE_EDITOR='code -w'
@@ -126,3 +115,14 @@ _zsh_autosuggest_highlight_apply() {
 }
 setopt NO_ERREXIT
 
+
+# Mise: https://mise.en.dev/
+eval "$(~/.local/bin/mise activate zsh)"
+
+# Mise shims take precedence over any Node.js that NVM puts on PATH
+export PATH="$HOME/.local/share/mise/shims:$PATH"
+
+# Add mise completions to the fpath dynamically if mise is installed
+if command -v mise &> /dev/null; then
+  eval "$(mise completion zsh)"
+fi
