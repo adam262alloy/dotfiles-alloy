@@ -194,4 +194,4 @@ _poetry_988e39882a8d5200_complete()
 }
 
 _poetry_988e39882a8d5200_complete "$@"
-compdef _poetry_988e39882a8d5200_complete /Users/adambarcan/.asdf/installs/python/3.12.0/bin/poetry
+compdef _poetry_988e39882a8d5200_complete poetry

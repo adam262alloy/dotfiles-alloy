@@ -41,25 +41,6 @@
           }
         }
       },
-      "asdf": {
-        "version": "0.12.0",
-        "bottle": {
-          "rebuild": 0,
-          "root_url": "https://ghcr.io/v2/homebrew/core",
-          "files": {
-            "all": {
-              "cellar": ":any_skip_relocation",
-              "url": "https://ghcr.io/v2/homebrew/core/asdf/blobs/sha256:d96303f7e926935adfbe217ee7f157427cc5877a24894baa59500d6c27c215af",
-              "sha256": "d96303f7e926935adfbe217ee7f157427cc5877a24894baa59500d6c27c215af"
-            }
-          }
-        },
-        "options": {
-          "conflicts_with": [
-            "md5sha1sum"
-          ]
-        }
-      },
       "autojump": {
         "version": "22.5.3_3",
         "bottle": {

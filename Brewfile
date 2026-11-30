@@ -5,7 +5,6 @@ tap "instrumenta/instrumenta"
 tap "raggi/ale"
 
 brew "antidote"
-brew "asdf"
 brew "autojump"
 brew "awscli"
 brew "bat"

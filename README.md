@@ -20,12 +20,9 @@ This target will install:
 * the Xcode CLI
 * Brew formulae and Mac app store applications from `Brewfile`.
 
-#### make asdf_install
+#### make mise_install
 
-This target will install:
-
-* the `asdf` package manager
-* all packages listed here in `.tool-versions` (along with their required plugins)
+With mise already installed, this target installs the tools listed in `mise.toml`.
 
 #### make krew_install
 
