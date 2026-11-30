@@ -1,0 +1,47 @@
+$kind: http-request
+name: Create evaluation
+method: POST
+url: '{{base_url}}/evaluations'
+order: 1000
+auth:
+  type: noauth
+headers:
+  - key: Content-Type
+    value: application/json
+  - key: Alloy-Sandbox-Services
+    value: ''
+  - key: Alloy-Application-Version
+    value: '1'
+  - key: Alloy-Workflow-Token
+    value: '{{workflow_token}}'
+  - key: Authorization
+    value: 'Basic {{basic_token}}'
+body:
+  type: json
+  content: |-
+    {
+      "meta": {},
+      "name_first": "foo",
+      "name_last": "bar",
+      "addresses": [
+        {
+          "line_1": "111 fake st",
+          "city": "bk",
+          "state": "ny",
+          "postal_code": "11111",
+          "country_code": "usa",
+          "type": "primary"
+        }
+      ],
+      "phone_number": "+1111111111",
+      "document_ssn": "111111111"
+    }
+settings:
+  followRedirects: false
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test(`HTTP ${pm.response.code}: expected 2xx`, () => {
+        pm.expect(pm.response.code).to.be.within(200, 299);
+      })

@@ -1,0 +1,15 @@
+kind: PodChaos
+apiVersion: chaos-mesh.org/v1alpha1
+metadata:
+  namespace: istio-system
+  name: ztunnelchaos50percentpods
+spec:
+  selector:
+    namespaces:
+      - istio-system
+    labelSelectors:
+      app.kubernetes.io/name: ztunnel
+  mode: fixed-percent
+  value: '50'
+  action: pod-failure
+  duration: 120s

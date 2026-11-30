@@ -1,0 +1,9 @@
+$kind: collection
+name: Alloy evaluations
+variables:
+  - key: base_url
+    value: 'https://today-focaccia.api.alloy.com'
+  - key: workflow_token
+    value: ''
+  - key: basic_token
+    value: ''
