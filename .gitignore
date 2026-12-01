@@ -12,3 +12,4 @@ teleskope-helm-chart/
 __pycache__/
 *.py[cod]
 *$py.class
+/completions/
